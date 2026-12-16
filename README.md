@@ -300,6 +300,8 @@ If you use Heretic for your research, please cite it using the following BibTeX 
 
 ## License
 
+Read the [full license](LICENSE) for redistribution terms. For maintenance status, see the [archive announcement](https://github.com/p-e-w/heretic/issues/601).
+
 Copyright &copy; 2025-2026  Philipp Emanuel Weidmann (<pew@worldwidemann.com>) + contributors
 
 This program is free software: you can redistribute it and/or modify
