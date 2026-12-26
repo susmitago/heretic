@@ -92,6 +92,17 @@ for available configuration options. Heretic loads the configuration from
 `config.toml` in the working directory by default, or from the file path in the
 `HERETIC_CONFIG_FILE` environment variable.
 
+Every option can also be set on the command line or in an environment variable:
+
+```sh
+heretic --n-trials 50 Qwen/Qwen3-4B-Instruct-2507
+HERETIC_N_TRIALS=50 heretic Qwen/Qwen3-4B-Instruct-2507
+```
+
+If an option is set in more than one place, the command line takes precedence over
+the environment variable, which takes precedence over the configuration file.
+Run `heretic --help` for a list of all command line flags.
+
 > [!IMPORTANT]
 >
 > Configuration files made for Heretic 1.x are **not** compatible with Heretic 2.x!
