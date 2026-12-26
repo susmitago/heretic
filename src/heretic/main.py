@@ -105,6 +105,7 @@ from .utils import (
     get_file_sha256,
     get_readme_intro,
     is_dataset_specification_reproducible,
+    is_gguf_only_model,
     is_hf_path,
     load_prompts,
     print,
@@ -411,6 +412,15 @@ def run():
             os.unlink(study_checkpoint_file)
             backend = JournalFileBackend(study_checkpoint_file, lock_obj=lock_obj)
             storage = JournalStorage(backend)
+
+    if is_gguf_only_model(settings.model, settings.model_commit):
+        print()
+        print(
+            f"[red]Error: [bold]{settings.model}[/] contains only GGUF files, which are not supported.[/] "
+            "GGUF is a format for running finished models. Please use the original model "
+            "in Safetensors format instead, and convert the result to GGUF afterwards."
+        )
+        return
 
     model = Model(settings)
     print()

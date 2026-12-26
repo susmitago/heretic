@@ -146,6 +146,30 @@ def is_hf_path(path: str) -> bool:
     return True
 
 
+def is_gguf_only_model(model: str, commit: str | None = None) -> bool:
+    """
+    Checks whether a model (local path or Hugging Face repository) provides
+    its weights only as GGUF files, which Heretic cannot process.
+    """
+    path = Path(model)
+
+    if path.is_dir():
+        file_names = [file.name for file in path.iterdir()]
+    elif path.exists():
+        file_names = [path.name]
+    else:
+        try:
+            file_names = huggingface_hub.HfApi().list_repo_files(model, revision=commit)
+        except Exception:
+            # The files cannot be listed, e.g. because we are offline and the model
+            # is cached, or because the repository doesn't exist. Loading the model
+            # either works anyway, or fails with an error describing the problem.
+            return False
+
+    suffixes = {Path(file_name).suffix.lower() for file_name in file_names}
+    return ".gguf" in suffixes and suffixes.isdisjoint({".safetensors", ".bin"})
+
+
 @dataclass
 class Prompt:
     system: str
